@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gentopaimon"
+version = "0.1.0"
+description = "HoYoverse Genshin Impact Wish Log (.xlsx) to Paimon.moe (.xlsx) converter and merger."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "openpyxl>=3.1.0",
+    "PySide6>=6.6.0",
+]
+
+[project.scripts]
+gentopaimon = "gentopaimon.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gentopaimon = ["data/*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
